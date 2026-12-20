@@ -1,0 +1,12 @@
+# secrets and tokens: never commit
+.env
+*.env
+!*.env.example
+*.token
+*token*.json
+data/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
