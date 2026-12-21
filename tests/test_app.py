@@ -131,3 +131,13 @@ def test_apps_file_is_valid_and_checked(tmp_path):
     p.write_text(Path(__file__).resolve().parent.parent.joinpath("apps.json").read_text().replace("sheepbook", "sheepledger", 1))
     with pytest.raises(ValueError, match="duplicate"):
         load_apps(p)
+
+
+def test_sign_in_page_keeps_continue_button_hidden_until_an_account_is_known(tmp_path):
+    c, _ = build(tmp_path, {})
+    html = c.get("/auth/login").text
+    # The ".signin button{display:block}" rule beats the hidden attribute unless this overrides it.
+    assert "[hidden]{display:none!important}" in html
+    assert re.search(r'<button id="again"[^>]*\shidden></button>', html)
+    assert [b for b in re.findall(r"<button[^>]*>", html) if not re.search(r"\shidden\b", b)] == ['<button id="go">']
+    assert "if(known){const b=document.getElementById('again');b.hidden=false;" in html

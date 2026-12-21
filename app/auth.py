@@ -19,7 +19,8 @@ SIGN_IN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><me
 .signin svg{{width:72px;height:72px;border-radius:16px}}.signin h1{{margin:14px 0 6px;font-size:1.6rem;color:#092226}}
 .muted{{color:#5a5a52;margin:0 0 20px}}.err{{color:#DD2428;min-height:1.2em;margin:0 0 12px}}
 .signin button{{display:block;width:100%;background:#DD2428;color:#fff;border:0;border-radius:8px;padding:.85rem 1rem;font-size:1rem;cursor:pointer;margin-top:10px}}
-.signin button.alt{{background:#fff;color:#092226;border:1px solid #9DBEB8}}</style></head>
+.signin button.alt{{background:#fff;color:#092226;border:1px solid #9DBEB8}}
+[hidden]{{display:none!important}}</style></head>
 <body><main class="signin"><svg viewBox="0 0 72 72" aria-label="SheepGate shield"><rect width="72" height="72" fill="#092226"/>
 <path d="M36 10 58 18v16c0 14-9 24-22 28C23 58 14 48 14 34V18z" fill="#DD2428"/><path d="M26 36l7 7 14-15" fill="none" stroke="#F0E6D5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h1>SheepGate</h1><p class="muted">Sign in with your shepherdsecurity.mn account.</p><p class="err" id="err">{error}</p>
