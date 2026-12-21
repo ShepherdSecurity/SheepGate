@@ -1,0 +1,2 @@
+{"name": "SheepGate", "short_name": "SheepGate", "description": "Shepherd Security tools", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#F0E6D5", "theme_color": "#092226",
+ "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}

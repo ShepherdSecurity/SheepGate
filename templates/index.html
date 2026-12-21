@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SheepGate</title>
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/shield.svg" type="image/svg+xml">
+<meta name="theme-color" content="#092226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SheepGate">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F0E6D5;--teal:#092226;--red:#DD2428;--redlink:#C41E22;--sage:#9DBEB8;--muted:#5a5a52;--green:#2e9e5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--teal);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,.brand b{font-family:Fraunces,Georgia,serif}
+header{background:var(--teal);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:40px;height:40px;border-radius:9px;flex:none}
+.brand b{display:block;font-size:1.3rem;line-height:1.1}.brand span{font-size:.8rem;color:var(--sage)}
+.who{display:flex;align-items:center;gap:10px;font-size:.85rem}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--sage);color:var(--teal);display:grid;place-items:center;font-weight:600}
+.who button{background:none;border:1px solid var(--sage);color:var(--cream);border-radius:8px;padding:.4rem .8rem;cursor:pointer;font:inherit}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:28px 24px}
+h1{font-size:2rem;margin:0 0 6px}.lead{color:var(--muted);margin:0 0 20px}
+.statusbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--sage);border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:.92rem}
+.statusbar .count{font-weight:600}.statusbar .hint{color:var(--red)}.statusbar .when{margin-left:auto;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--sage);border-radius:14px;padding:18px;color:inherit;text-decoration:none;box-shadow:0 2px 10px rgba(9,34,38,.08)}
+.tile:hover{border-color:var(--teal)}
+.top{display:flex;align-items:center;justify-content:space-between}
+.icon{width:44px;height:44px;border-radius:11px;background:var(--teal);color:var(--cream);display:grid;place-items:center;font-size:1.3rem}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;border-radius:99px;padding:3px 10px;background:#e7f4ec;color:#1d6b3e}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.down .badge{background:#fbe6e6;color:var(--red)}.down .badge i{background:var(--red)}
+.checking .badge{background:#eee;color:var(--muted)}.checking .badge i{background:#aaa}
+.name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.name h2{margin:0;font-size:1.3rem}.name small{color:var(--muted);font-size:.82rem}
+.desc{margin:0;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;font-size:.85rem;color:var(--muted)}
+.foot .open{color:var(--redlink);font-weight:600}
+footer{padding:20px 24px;text-align:center;color:var(--muted);font-size:.85rem}footer em{display:block;margin-bottom:4px;font-family:Fraunces,Georgia,serif}
+@media (max-width:640px){.grid{grid-template-columns:1fr}header{padding:12px 16px}main{padding:20px 16px}.who .email{display:none}.statusbar .when{margin-left:0}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 72 72" aria-label="SheepGate shield"><rect width="72" height="72" fill="#092226"/><path d="M36 10 58 18v16c0 14-9 24-22 28C23 58 14 48 14 34V18z" fill="#DD2428"/><path d="M26 36l7 7 14-15" fill="none" stroke="#F0E6D5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>SheepGate</b><span>Shepherd Security tools</span></div></div>
+  <div class="who"><div class="avatar">{{ initial }}</div><span class="email">{{ email }}</span><button id="out">Sign out</button></div>
+</header>
+<main>
+  <h1>{{ greeting }}</h1>
+  <p class="lead">Pick a tool. You're already signed in with Google, so each one opens straight in.</p>
+  <div class="statusbar" role="status">
+    <span class="count">{{ summary.text }}</span>
+    {% if summary.hint %}<span class="hint">{{ summary.hint }}</span>{% endif %}
+    <span class="when">Checked {{ checked }}</span>
+  </div>
+  <div class="grid">
+  {% for a in apps %}
+    <a class="tile {{ a.state }}" href="{{ a.url }}" data-app="{{ a.key }}">
+      <div class="top"><div class="icon" aria-hidden="true">{{ {'ledger':'&#128203;','book':'&#128214;','fold':'&#128208;','camera':'&#128247;'}.get(a.icon, '&#128230;')|safe }}</div>
+        <span class="badge"><i></i>{{ {'running':'Running','down':'Not reachable','checking':'Checking'}[a.state] }}</span></div>
+      <div class="name"><h2>{{ a.name }}</h2><small>{{ a.version_line }}</small></div>
+      <p class="desc">{{ a.description }}</p>
+      <div class="foot"><span>{% if a.state == 'down' and a.last_seen %}Last seen {{ a.last_seen }} CT{% endif %}</span><span class="open">Open &rarr;</span></div>
+    </a>
+  {% endfor %}
+  </div>
+</main>
+<footer><em>"He who is faithful in a very little is faithful also in much." Luke 16:10</em>Shepherd Security &middot; SheepGate v{{ version }}</footer>
+<script>
+document.getElementById('out').onclick=async()=>{await fetch('/auth/logout',{method:'POST'});location.href='/auth/login';};
+setInterval(()=>location.reload(),60000);
+</script>
+</body>
+</html>
