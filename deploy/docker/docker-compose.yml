@@ -1,0 +1,28 @@
+# SheepGate on MainServer in Docker. Reached through the shared `MainServer` Cloudflare Tunnel at localhost:8092. No cloudflared in this stack.
+# Steps for Bruce: README.md in this folder.
+name: sheepgate
+
+services:
+  sheepgate:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: sheepgate
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8092:8000"   # only this machine (and the tunnel) can reach it
+    env_file:
+      - sheepgate.env           # your settings (Google sign-in, GITHUB_TOKEN); never committed
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # how the checker reaches the other apps' ports on MainServer
+    volumes:
+      - data:/data              # state.json (last seen / versions)
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  data:
