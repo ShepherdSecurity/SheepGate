@@ -2,7 +2,7 @@
 
 Runs the SheepGate launcher (https://sheepgate.fd-fantasy.com) as a Docker Compose stack on MainServer, **Docker Desktop, PowerShell**. Published as `127.0.0.1:8092`; the `MainServer` Cloudflare Tunnel reaches it at `localhost:8092`. No cloudflared in this stack. SheepGate only shows tiles: it holds no client data, and each app keeps its own Google sign-in.
 
-- Container `sheepgate`, health check on `/health`. The server checks every app's health page once a minute through `host.docker.internal:<port>` (SheepFold 8090, SheepImages 8095, SheepLedger 8096, SheepBook 8097). The list is `apps.json` in the repo root: a new Sheep app is one entry.
+- Container `sheepgate`, health check on `/health`. The server checks every app's health page once a minute through `host.docker.internal:<port>` (SheepFold 8090, SheepShed 8093, SheepImages 8095, SheepLedger 8096, SheepBook 8097). The list is `apps.json` in the repo root: a new Sheep app is one entry.
 - Settings come from `deploy\docker\sheepgate.env` (never committed). `/data` (`state.json`: last seen and versions) is the named volume `sheepgate_data`.
 - **Self-update:** with `GITHUB_TOKEN` set, the container checks GitHub `main` every `SYNC_SECONDS` (300), clones it into a spare folder, runs `pytest` there and swaps it in only if that passes. A failed check keeps the running version and logs why. Blank `GITHUB_TOKEN` = no updating.
 
