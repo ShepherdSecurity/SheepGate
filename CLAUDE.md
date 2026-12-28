@@ -1,6 +1,6 @@
 # CLAUDE.md: SheepGate (launcher)
 
-Shepherd Security's launcher page: one place, sheepgate.fd-fantasy.com, with a tile for every Sheep app (SheepLedger, SheepBook, SheepFold, SheepImages) showing whether it's running and which version, and a link to open it. Python + FastAPI, `pytest`, Docker on MainServer like SheepFold's `deploy/docker` (self-updates from `main`; it holds no client data).
+Shepherd Security's launcher page: one place, sheepgate.fd-fantasy.com, with a tile for every Sheep app (SheepLedger, SheepBook, SheepFold, SheepImages, SheepShed) showing whether it's running and which version, and a link to open it. Python + FastAPI, `pytest`, Docker on MainServer like SheepFold's `deploy/docker` (self-updates from `main`; it holds no client data).
 
 ## Source of truth
 - The Shepherd Security vault (`C:\Obsidian\Shepherd Security`) holds the spec: `Roadmap/Coding Queue.md`, the lines ending `→ SheepGate`. If this repo and the vault disagree, the vault wins. Design decisions are Bruce's: draft options, never decide.

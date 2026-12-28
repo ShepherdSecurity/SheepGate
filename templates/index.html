@@ -62,7 +62,7 @@ footer{padding:20px 24px;text-align:center;color:var(--muted);font-size:.85rem}f
   <div class="grid">
   {% for a in apps %}
     <a class="tile {{ a.state }}" href="{{ a.url }}" data-app="{{ a.key }}">
-      <div class="top"><div class="icon" aria-hidden="true">{{ {'ledger':'&#128203;','book':'&#128214;','fold':'&#128208;','camera':'&#128247;'}.get(a.icon, '&#128230;')|safe }}</div>
+      <div class="top"><div class="icon" aria-hidden="true">{{ {'ledger':'&#128203;','book':'&#128214;','fold':'&#128208;','camera':'&#128247;','parts':'&#128297;'}.get(a.icon, '&#128230;')|safe }}</div>
         <span class="badge"><i></i>{{ {'running':'Running','down':'Not reachable','checking':'Checking'}[a.state] }}</span></div>
       <div class="name"><h2>{{ a.name }}</h2><small>{{ a.version_line }}</small></div>
       <p class="desc">{{ a.description }}</p>

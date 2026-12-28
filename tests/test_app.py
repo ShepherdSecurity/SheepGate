@@ -122,7 +122,11 @@ def test_phone_layout_is_one_column_and_pwa_bits_exist(tmp_path):
 
 def test_apps_file_is_valid_and_checked(tmp_path):
     apps = load_apps()
-    assert [a["name"] for a in apps] == ["SheepLedger", "SheepBook", "SheepFold", "SheepImages"]
+    assert [a["name"] for a in apps] == ["SheepLedger", "SheepBook", "SheepFold", "SheepImages", "SheepShed"]
+    shed = apps[-1]
+    assert ":8093/health" in shed["health_url"] and shed["url"] == "https://sheepshed.fd-fantasy.com"
+    page = Path(__file__).resolve().parent.parent.joinpath("templates/index.html").read_text(encoding="utf-8")
+    assert all(f"'{a['icon']}':" in page for a in apps)  # every app has its own icon
     assert any(":8096/" in a["health_url"] for a in apps) and any(":8090/" in a["health_url"] for a in apps)
     p = tmp_path / "bad.json"
     p.write_text('[{"key":"x","name":"X"}]')
